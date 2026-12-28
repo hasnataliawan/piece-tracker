@@ -1,10 +1,16 @@
+<p align="center"><img src="docs/banner.webp" alt="Piecework Tracker: what it does, its tech and a screenshot" width="100%"></p>
+
 # Piecework Tracker
+
+![Claude API](https://img.shields.io/badge/Claude_API-D97757?logo=anthropic&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB) ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 A mobile app for people who assemble products at home on a piece-rate basis. It tracks the parts kit, tells you which part will run out first, how many pieces a day you need for your monthly goal or pay target, and packs finished pieces into boxes. Two AI features save typing: **photograph a delivery slip to add stock**, and **ask the tracker questions in plain English**.
 
 I built the first version for my own piece-rate work, because I kept running out of one small part in the middle of a week and had no quick way to see how many pieces a day I needed. I use it daily on my Android phone. This public version uses a made-up product with invented part codes.
 
 <!-- Screenshots / demo GIF: Settings → "Load demo data", then Home, Stock and Ask. -->
+
+<p><img src="docs/home.png" alt="Home screen" width="280"> <img src="docs/stock.png" alt="Stock screen" width="280"></p>
 
 ## Features
 
@@ -36,6 +42,16 @@ flowchart LR
 - **Photo to stock** (`api/scan.js`): Claude reads part codes and quantities from the photo and returns them in a fixed JSON shape (structured outputs). The app matches codes to your parts, fills the form, and nothing is saved until you confirm.
 - **Ask your tracker** (`api/ask.js`): Claude answers by calling four tools (`src/tools.js`) that run the same functions the app uses (`src/logic.js`). Every number in an answer comes from the code, not from the model guessing.
 - The API key lives only on the server. A daily request limit and an optional app token keep a public demo from running up a bill.
+
+## Built with
+
+- **React 19, JavaScript**: app
+- **Vite 7**: build
+- **Claude API (vision, tool use, structured outputs)**: AI
+- **Vercel serverless functions**: API
+- **Zod**: validation
+- **PWA**: installs on Android
+- **Vitest**: tests
 
 ## Run it
 
@@ -73,3 +89,11 @@ tests/            Vitest tests
 - Keeping the maths in plain functions made it easy to test and easy to give to the AI as tools.
 - An AI feature is only useful if a person checks its output where mistakes cost something, so the photo result always waits for confirmation.
 - Found and fixed an off-by-one in the working-days count while writing tests.
+
+## Contributing
+
+This is a portfolio project, but issues and suggestions are welcome. To propose a change, open an issue first, then a pull request from a branch with a short description and passing tests.
+
+## License
+
+[MIT](LICENSE).
